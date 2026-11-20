@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep prototype state in a versioned browser-local React context, hydrated after mount; this avoids SSR mismatches and keeps simulated data entirely on the device.
+- Use TanStack file routes and shared domain views for module subpages; this preserves native navigation without duplicate page implementations.
+- Keep financial data out of public club profiles and non-club role perspectives; simulated roles are UX boundaries, not production security.
