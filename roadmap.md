@@ -1,4 +1,5 @@
 # FOOTBIZ CAM
+- [ ] Reprise : rétablir l’accueil et terminer les pages et parcours locaux
 - [ ] Design system, simulated login, local sessions and role perspectives
 - [ ] Fourteen clubs, PWD profile, editing and players
 - [ ] Finances, budgets, bonuses and exports
