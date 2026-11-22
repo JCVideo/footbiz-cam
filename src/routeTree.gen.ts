@@ -10,33 +10,481 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as JerseyVisualizerRouteImport } from './routes/jersey-visualizer'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as NetworkRouteImport } from './routes/network'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AnalyticsIndexRouteImport } from './routes/analytics.index'
+import { Route as AnalyticsAudienceRouteImport } from './routes/analytics.audience'
+import { Route as AnalyticsCommercialRouteImport } from './routes/analytics.commercial'
+import { Route as AnalyticsSportingRouteImport } from './routes/analytics.sporting'
+import { Route as ClubsIndexRouteImport } from './routes/clubs.index'
+import { Route as FinancesIndexRouteImport } from './routes/finances.index'
+import { Route as FinancesBonusesRouteImport } from './routes/finances.bonuses'
+import { Route as FinancesBudgetsRouteImport } from './routes/finances.budgets'
+import { Route as FinancesExpensesRouteImport } from './routes/finances.expenses'
+import { Route as FinancesIncomeRouteImport } from './routes/finances.income'
+import { Route as FinancesReportsRouteImport } from './routes/finances.reports'
+import { Route as MerchandiseIndexRouteImport } from './routes/merchandise.index'
+import { Route as MerchandiseProductIdRouteImport } from './routes/merchandise.$productId'
+import { Route as MerchandiseCartRouteImport } from './routes/merchandise.cart'
+import { Route as MerchandiseManageRouteImport } from './routes/merchandise.manage'
+import { Route as MerchandiseOrdersRouteImport } from './routes/merchandise.orders'
+import { Route as PlayersIndexRouteImport } from './routes/players.index'
+import { Route as PlayersPlayerIdRouteImport } from './routes/players.$playerId'
+import { Route as SponsorshipsIndexRouteImport } from './routes/sponsorships.index'
+import { Route as SponsorshipsOpportunitiesRouteImport } from './routes/sponsorships.opportunities'
+import { Route as SponsorshipsPackagesRouteImport } from './routes/sponsorships.packages'
+import { Route as SponsorshipsProposalsRouteImport } from './routes/sponsorships.proposals'
+import { Route as SupplyChainIndexRouteImport } from './routes/supply-chain.index'
+import { Route as SupplyChainRequestsRouteImport } from './routes/supply-chain.requests'
+import { Route as SupplyChainSuppliersRouteImport } from './routes/supply-chain.suppliers'
+import { Route as ClubsClubIdIndexRouteImport } from './routes/clubs.$clubId.index'
+import { Route as ClubsClubIdEditRouteImport } from './routes/clubs.$clubId.edit'
+import { Route as ClubsClubIdPublicProfileRouteImport } from './routes/clubs.$clubId.public-profile'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JerseyVisualizerRoute = JerseyVisualizerRouteImport.update({
+  id: '/jersey-visualizer',
+  path: '/jersey-visualizer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NetworkRoute = NetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsIndexRoute = AnalyticsIndexRouteImport.update({
+  id: '/analytics/',
+  path: '/analytics/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsAudienceRoute = AnalyticsAudienceRouteImport.update({
+  id: '/analytics/audience',
+  path: '/analytics/audience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsCommercialRoute = AnalyticsCommercialRouteImport.update({
+  id: '/analytics/commercial',
+  path: '/analytics/commercial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsSportingRoute = AnalyticsSportingRouteImport.update({
+  id: '/analytics/sporting',
+  path: '/analytics/sporting',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsIndexRoute = ClubsIndexRouteImport.update({
+  id: '/clubs/',
+  path: '/clubs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancesIndexRoute = FinancesIndexRouteImport.update({
+  id: '/finances/',
+  path: '/finances/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancesBonusesRoute = FinancesBonusesRouteImport.update({
+  id: '/finances/bonuses',
+  path: '/finances/bonuses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancesBudgetsRoute = FinancesBudgetsRouteImport.update({
+  id: '/finances/budgets',
+  path: '/finances/budgets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancesExpensesRoute = FinancesExpensesRouteImport.update({
+  id: '/finances/expenses',
+  path: '/finances/expenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancesIncomeRoute = FinancesIncomeRouteImport.update({
+  id: '/finances/income',
+  path: '/finances/income',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinancesReportsRoute = FinancesReportsRouteImport.update({
+  id: '/finances/reports',
+  path: '/finances/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchandiseIndexRoute = MerchandiseIndexRouteImport.update({
+  id: '/merchandise/',
+  path: '/merchandise/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchandiseProductIdRoute = MerchandiseProductIdRouteImport.update({
+  id: '/merchandise/$productId',
+  path: '/merchandise/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchandiseCartRoute = MerchandiseCartRouteImport.update({
+  id: '/merchandise/cart',
+  path: '/merchandise/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchandiseManageRoute = MerchandiseManageRouteImport.update({
+  id: '/merchandise/manage',
+  path: '/merchandise/manage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MerchandiseOrdersRoute = MerchandiseOrdersRouteImport.update({
+  id: '/merchandise/orders',
+  path: '/merchandise/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayersIndexRoute = PlayersIndexRouteImport.update({
+  id: '/players/',
+  path: '/players/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayersPlayerIdRoute = PlayersPlayerIdRouteImport.update({
+  id: '/players/$playerId',
+  path: '/players/$playerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorshipsIndexRoute = SponsorshipsIndexRouteImport.update({
+  id: '/sponsorships/',
+  path: '/sponsorships/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorshipsOpportunitiesRoute =
+  SponsorshipsOpportunitiesRouteImport.update({
+    id: '/sponsorships/opportunities',
+    path: '/sponsorships/opportunities',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SponsorshipsPackagesRoute = SponsorshipsPackagesRouteImport.update({
+  id: '/sponsorships/packages',
+  path: '/sponsorships/packages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorshipsProposalsRoute = SponsorshipsProposalsRouteImport.update({
+  id: '/sponsorships/proposals',
+  path: '/sponsorships/proposals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupplyChainIndexRoute = SupplyChainIndexRouteImport.update({
+  id: '/supply-chain/',
+  path: '/supply-chain/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupplyChainRequestsRoute = SupplyChainRequestsRouteImport.update({
+  id: '/supply-chain/requests',
+  path: '/supply-chain/requests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupplyChainSuppliersRoute = SupplyChainSuppliersRouteImport.update({
+  id: '/supply-chain/suppliers',
+  path: '/supply-chain/suppliers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsClubIdIndexRoute = ClubsClubIdIndexRouteImport.update({
+  id: '/clubs/$clubId/',
+  path: '/clubs/$clubId/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsClubIdEditRoute = ClubsClubIdEditRouteImport.update({
+  id: '/clubs/$clubId/edit',
+  path: '/clubs/$clubId/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsClubIdPublicProfileRoute =
+  ClubsClubIdPublicProfileRouteImport.update({
+    id: '/clubs/$clubId/public-profile',
+    path: '/clubs/$clubId/public-profile',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/jersey-visualizer': typeof JerseyVisualizerRoute
+  '/login': typeof LoginRoute
+  '/network': typeof NetworkRoute
+  '/notifications': typeof NotificationsRoute
+  '/settings': typeof SettingsRoute
+  '/analytics/audience': typeof AnalyticsAudienceRoute
+  '/analytics/commercial': typeof AnalyticsCommercialRoute
+  '/analytics/sporting': typeof AnalyticsSportingRoute
+  '/finances/bonuses': typeof FinancesBonusesRoute
+  '/finances/budgets': typeof FinancesBudgetsRoute
+  '/finances/expenses': typeof FinancesExpensesRoute
+  '/finances/income': typeof FinancesIncomeRoute
+  '/finances/reports': typeof FinancesReportsRoute
+  '/merchandise/$productId': typeof MerchandiseProductIdRoute
+  '/merchandise/cart': typeof MerchandiseCartRoute
+  '/merchandise/manage': typeof MerchandiseManageRoute
+  '/merchandise/orders': typeof MerchandiseOrdersRoute
+  '/players/$playerId': typeof PlayersPlayerIdRoute
+  '/sponsorships/opportunities': typeof SponsorshipsOpportunitiesRoute
+  '/sponsorships/packages': typeof SponsorshipsPackagesRoute
+  '/sponsorships/proposals': typeof SponsorshipsProposalsRoute
+  '/supply-chain/requests': typeof SupplyChainRequestsRoute
+  '/supply-chain/suppliers': typeof SupplyChainSuppliersRoute
+  '/analytics/': typeof AnalyticsIndexRoute
+  '/clubs/': typeof ClubsIndexRoute
+  '/finances/': typeof FinancesIndexRoute
+  '/merchandise/': typeof MerchandiseIndexRoute
+  '/players/': typeof PlayersIndexRoute
+  '/sponsorships/': typeof SponsorshipsIndexRoute
+  '/supply-chain/': typeof SupplyChainIndexRoute
+  '/clubs/$clubId/edit': typeof ClubsClubIdEditRoute
+  '/clubs/$clubId/public-profile': typeof ClubsClubIdPublicProfileRoute
+  '/clubs/$clubId/': typeof ClubsClubIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/jersey-visualizer': typeof JerseyVisualizerRoute
+  '/login': typeof LoginRoute
+  '/network': typeof NetworkRoute
+  '/notifications': typeof NotificationsRoute
+  '/settings': typeof SettingsRoute
+  '/analytics/audience': typeof AnalyticsAudienceRoute
+  '/analytics/commercial': typeof AnalyticsCommercialRoute
+  '/analytics/sporting': typeof AnalyticsSportingRoute
+  '/finances/bonuses': typeof FinancesBonusesRoute
+  '/finances/budgets': typeof FinancesBudgetsRoute
+  '/finances/expenses': typeof FinancesExpensesRoute
+  '/finances/income': typeof FinancesIncomeRoute
+  '/finances/reports': typeof FinancesReportsRoute
+  '/merchandise/$productId': typeof MerchandiseProductIdRoute
+  '/merchandise/cart': typeof MerchandiseCartRoute
+  '/merchandise/manage': typeof MerchandiseManageRoute
+  '/merchandise/orders': typeof MerchandiseOrdersRoute
+  '/players/$playerId': typeof PlayersPlayerIdRoute
+  '/sponsorships/opportunities': typeof SponsorshipsOpportunitiesRoute
+  '/sponsorships/packages': typeof SponsorshipsPackagesRoute
+  '/sponsorships/proposals': typeof SponsorshipsProposalsRoute
+  '/supply-chain/requests': typeof SupplyChainRequestsRoute
+  '/supply-chain/suppliers': typeof SupplyChainSuppliersRoute
+  '/analytics': typeof AnalyticsIndexRoute
+  '/clubs': typeof ClubsIndexRoute
+  '/finances': typeof FinancesIndexRoute
+  '/merchandise': typeof MerchandiseIndexRoute
+  '/players': typeof PlayersIndexRoute
+  '/sponsorships': typeof SponsorshipsIndexRoute
+  '/supply-chain': typeof SupplyChainIndexRoute
+  '/clubs/$clubId/edit': typeof ClubsClubIdEditRoute
+  '/clubs/$clubId/public-profile': typeof ClubsClubIdPublicProfileRoute
+  '/clubs/$clubId': typeof ClubsClubIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRoute
+  '/jersey-visualizer': typeof JerseyVisualizerRoute
+  '/login': typeof LoginRoute
+  '/network': typeof NetworkRoute
+  '/notifications': typeof NotificationsRoute
+  '/settings': typeof SettingsRoute
+  '/analytics/audience': typeof AnalyticsAudienceRoute
+  '/analytics/commercial': typeof AnalyticsCommercialRoute
+  '/analytics/sporting': typeof AnalyticsSportingRoute
+  '/finances/bonuses': typeof FinancesBonusesRoute
+  '/finances/budgets': typeof FinancesBudgetsRoute
+  '/finances/expenses': typeof FinancesExpensesRoute
+  '/finances/income': typeof FinancesIncomeRoute
+  '/finances/reports': typeof FinancesReportsRoute
+  '/merchandise/$productId': typeof MerchandiseProductIdRoute
+  '/merchandise/cart': typeof MerchandiseCartRoute
+  '/merchandise/manage': typeof MerchandiseManageRoute
+  '/merchandise/orders': typeof MerchandiseOrdersRoute
+  '/players/$playerId': typeof PlayersPlayerIdRoute
+  '/sponsorships/opportunities': typeof SponsorshipsOpportunitiesRoute
+  '/sponsorships/packages': typeof SponsorshipsPackagesRoute
+  '/sponsorships/proposals': typeof SponsorshipsProposalsRoute
+  '/supply-chain/requests': typeof SupplyChainRequestsRoute
+  '/supply-chain/suppliers': typeof SupplyChainSuppliersRoute
+  '/analytics/': typeof AnalyticsIndexRoute
+  '/clubs/': typeof ClubsIndexRoute
+  '/finances/': typeof FinancesIndexRoute
+  '/merchandise/': typeof MerchandiseIndexRoute
+  '/players/': typeof PlayersIndexRoute
+  '/sponsorships/': typeof SponsorshipsIndexRoute
+  '/supply-chain/': typeof SupplyChainIndexRoute
+  '/clubs/$clubId/edit': typeof ClubsClubIdEditRoute
+  '/clubs/$clubId/public-profile': typeof ClubsClubIdPublicProfileRoute
+  '/clubs/$clubId/': typeof ClubsClubIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/jersey-visualizer'
+    | '/login'
+    | '/network'
+    | '/notifications'
+    | '/settings'
+    | '/analytics/audience'
+    | '/analytics/commercial'
+    | '/analytics/sporting'
+    | '/finances/bonuses'
+    | '/finances/budgets'
+    | '/finances/expenses'
+    | '/finances/income'
+    | '/finances/reports'
+    | '/merchandise/$productId'
+    | '/merchandise/cart'
+    | '/merchandise/manage'
+    | '/merchandise/orders'
+    | '/players/$playerId'
+    | '/sponsorships/opportunities'
+    | '/sponsorships/packages'
+    | '/sponsorships/proposals'
+    | '/supply-chain/requests'
+    | '/supply-chain/suppliers'
+    | '/analytics/'
+    | '/clubs/'
+    | '/finances/'
+    | '/merchandise/'
+    | '/players/'
+    | '/sponsorships/'
+    | '/supply-chain/'
+    | '/clubs/$clubId/edit'
+    | '/clubs/$clubId/public-profile'
+    | '/clubs/$clubId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/jersey-visualizer'
+    | '/login'
+    | '/network'
+    | '/notifications'
+    | '/settings'
+    | '/analytics/audience'
+    | '/analytics/commercial'
+    | '/analytics/sporting'
+    | '/finances/bonuses'
+    | '/finances/budgets'
+    | '/finances/expenses'
+    | '/finances/income'
+    | '/finances/reports'
+    | '/merchandise/$productId'
+    | '/merchandise/cart'
+    | '/merchandise/manage'
+    | '/merchandise/orders'
+    | '/players/$playerId'
+    | '/sponsorships/opportunities'
+    | '/sponsorships/packages'
+    | '/sponsorships/proposals'
+    | '/supply-chain/requests'
+    | '/supply-chain/suppliers'
+    | '/analytics'
+    | '/clubs'
+    | '/finances'
+    | '/merchandise'
+    | '/players'
+    | '/sponsorships'
+    | '/supply-chain'
+    | '/clubs/$clubId/edit'
+    | '/clubs/$clubId/public-profile'
+    | '/clubs/$clubId'
+  id:
+    | '__root__'
+    | '/'
+    | '/dashboard'
+    | '/jersey-visualizer'
+    | '/login'
+    | '/network'
+    | '/notifications'
+    | '/settings'
+    | '/analytics/audience'
+    | '/analytics/commercial'
+    | '/analytics/sporting'
+    | '/finances/bonuses'
+    | '/finances/budgets'
+    | '/finances/expenses'
+    | '/finances/income'
+    | '/finances/reports'
+    | '/merchandise/$productId'
+    | '/merchandise/cart'
+    | '/merchandise/manage'
+    | '/merchandise/orders'
+    | '/players/$playerId'
+    | '/sponsorships/opportunities'
+    | '/sponsorships/packages'
+    | '/sponsorships/proposals'
+    | '/supply-chain/requests'
+    | '/supply-chain/suppliers'
+    | '/analytics/'
+    | '/clubs/'
+    | '/finances/'
+    | '/merchandise/'
+    | '/players/'
+    | '/sponsorships/'
+    | '/supply-chain/'
+    | '/clubs/$clubId/edit'
+    | '/clubs/$clubId/public-profile'
+    | '/clubs/$clubId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRoute: typeof DashboardRoute
+  JerseyVisualizerRoute: typeof JerseyVisualizerRoute
+  LoginRoute: typeof LoginRoute
+  NetworkRoute: typeof NetworkRoute
+  NotificationsRoute: typeof NotificationsRoute
+  SettingsRoute: typeof SettingsRoute
+  AnalyticsAudienceRoute: typeof AnalyticsAudienceRoute
+  AnalyticsCommercialRoute: typeof AnalyticsCommercialRoute
+  AnalyticsSportingRoute: typeof AnalyticsSportingRoute
+  FinancesBonusesRoute: typeof FinancesBonusesRoute
+  FinancesBudgetsRoute: typeof FinancesBudgetsRoute
+  FinancesExpensesRoute: typeof FinancesExpensesRoute
+  FinancesIncomeRoute: typeof FinancesIncomeRoute
+  FinancesReportsRoute: typeof FinancesReportsRoute
+  MerchandiseProductIdRoute: typeof MerchandiseProductIdRoute
+  MerchandiseCartRoute: typeof MerchandiseCartRoute
+  MerchandiseManageRoute: typeof MerchandiseManageRoute
+  MerchandiseOrdersRoute: typeof MerchandiseOrdersRoute
+  PlayersPlayerIdRoute: typeof PlayersPlayerIdRoute
+  SponsorshipsOpportunitiesRoute: typeof SponsorshipsOpportunitiesRoute
+  SponsorshipsPackagesRoute: typeof SponsorshipsPackagesRoute
+  SponsorshipsProposalsRoute: typeof SponsorshipsProposalsRoute
+  SupplyChainRequestsRoute: typeof SupplyChainRequestsRoute
+  SupplyChainSuppliersRoute: typeof SupplyChainSuppliersRoute
+  AnalyticsIndexRoute: typeof AnalyticsIndexRoute
+  ClubsIndexRoute: typeof ClubsIndexRoute
+  FinancesIndexRoute: typeof FinancesIndexRoute
+  MerchandiseIndexRoute: typeof MerchandiseIndexRoute
+  PlayersIndexRoute: typeof PlayersIndexRoute
+  SponsorshipsIndexRoute: typeof SponsorshipsIndexRoute
+  SupplyChainIndexRoute: typeof SupplyChainIndexRoute
+  ClubsClubIdEditRoute: typeof ClubsClubIdEditRoute
+  ClubsClubIdPublicProfileRoute: typeof ClubsClubIdPublicProfileRoute
+  ClubsClubIdIndexRoute: typeof ClubsClubIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +496,283 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jersey-visualizer': {
+      id: '/jersey-visualizer'
+      path: '/jersey-visualizer'
+      fullPath: '/jersey-visualizer'
+      preLoaderRoute: typeof JerseyVisualizerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/network': {
+      id: '/network'
+      path: '/network'
+      fullPath: '/network'
+      preLoaderRoute: typeof NetworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics/': {
+      id: '/analytics/'
+      path: '/analytics'
+      fullPath: '/analytics/'
+      preLoaderRoute: typeof AnalyticsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics/audience': {
+      id: '/analytics/audience'
+      path: '/analytics/audience'
+      fullPath: '/analytics/audience'
+      preLoaderRoute: typeof AnalyticsAudienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics/commercial': {
+      id: '/analytics/commercial'
+      path: '/analytics/commercial'
+      fullPath: '/analytics/commercial'
+      preLoaderRoute: typeof AnalyticsCommercialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics/sporting': {
+      id: '/analytics/sporting'
+      path: '/analytics/sporting'
+      fullPath: '/analytics/sporting'
+      preLoaderRoute: typeof AnalyticsSportingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs/': {
+      id: '/clubs/'
+      path: '/clubs'
+      fullPath: '/clubs/'
+      preLoaderRoute: typeof ClubsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finances/': {
+      id: '/finances/'
+      path: '/finances'
+      fullPath: '/finances/'
+      preLoaderRoute: typeof FinancesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finances/bonuses': {
+      id: '/finances/bonuses'
+      path: '/finances/bonuses'
+      fullPath: '/finances/bonuses'
+      preLoaderRoute: typeof FinancesBonusesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finances/budgets': {
+      id: '/finances/budgets'
+      path: '/finances/budgets'
+      fullPath: '/finances/budgets'
+      preLoaderRoute: typeof FinancesBudgetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finances/expenses': {
+      id: '/finances/expenses'
+      path: '/finances/expenses'
+      fullPath: '/finances/expenses'
+      preLoaderRoute: typeof FinancesExpensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finances/income': {
+      id: '/finances/income'
+      path: '/finances/income'
+      fullPath: '/finances/income'
+      preLoaderRoute: typeof FinancesIncomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finances/reports': {
+      id: '/finances/reports'
+      path: '/finances/reports'
+      fullPath: '/finances/reports'
+      preLoaderRoute: typeof FinancesReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merchandise/': {
+      id: '/merchandise/'
+      path: '/merchandise'
+      fullPath: '/merchandise/'
+      preLoaderRoute: typeof MerchandiseIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merchandise/$productId': {
+      id: '/merchandise/$productId'
+      path: '/merchandise/$productId'
+      fullPath: '/merchandise/$productId'
+      preLoaderRoute: typeof MerchandiseProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merchandise/cart': {
+      id: '/merchandise/cart'
+      path: '/merchandise/cart'
+      fullPath: '/merchandise/cart'
+      preLoaderRoute: typeof MerchandiseCartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merchandise/manage': {
+      id: '/merchandise/manage'
+      path: '/merchandise/manage'
+      fullPath: '/merchandise/manage'
+      preLoaderRoute: typeof MerchandiseManageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/merchandise/orders': {
+      id: '/merchandise/orders'
+      path: '/merchandise/orders'
+      fullPath: '/merchandise/orders'
+      preLoaderRoute: typeof MerchandiseOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/players/': {
+      id: '/players/'
+      path: '/players'
+      fullPath: '/players/'
+      preLoaderRoute: typeof PlayersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/players/$playerId': {
+      id: '/players/$playerId'
+      path: '/players/$playerId'
+      fullPath: '/players/$playerId'
+      preLoaderRoute: typeof PlayersPlayerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsorships/': {
+      id: '/sponsorships/'
+      path: '/sponsorships'
+      fullPath: '/sponsorships/'
+      preLoaderRoute: typeof SponsorshipsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsorships/opportunities': {
+      id: '/sponsorships/opportunities'
+      path: '/sponsorships/opportunities'
+      fullPath: '/sponsorships/opportunities'
+      preLoaderRoute: typeof SponsorshipsOpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsorships/packages': {
+      id: '/sponsorships/packages'
+      path: '/sponsorships/packages'
+      fullPath: '/sponsorships/packages'
+      preLoaderRoute: typeof SponsorshipsPackagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsorships/proposals': {
+      id: '/sponsorships/proposals'
+      path: '/sponsorships/proposals'
+      fullPath: '/sponsorships/proposals'
+      preLoaderRoute: typeof SponsorshipsProposalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supply-chain/': {
+      id: '/supply-chain/'
+      path: '/supply-chain'
+      fullPath: '/supply-chain/'
+      preLoaderRoute: typeof SupplyChainIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supply-chain/requests': {
+      id: '/supply-chain/requests'
+      path: '/supply-chain/requests'
+      fullPath: '/supply-chain/requests'
+      preLoaderRoute: typeof SupplyChainRequestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/supply-chain/suppliers': {
+      id: '/supply-chain/suppliers'
+      path: '/supply-chain/suppliers'
+      fullPath: '/supply-chain/suppliers'
+      preLoaderRoute: typeof SupplyChainSuppliersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs/$clubId/': {
+      id: '/clubs/$clubId/'
+      path: '/clubs/$clubId'
+      fullPath: '/clubs/$clubId/'
+      preLoaderRoute: typeof ClubsClubIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs/$clubId/edit': {
+      id: '/clubs/$clubId/edit'
+      path: '/clubs/$clubId/edit'
+      fullPath: '/clubs/$clubId/edit'
+      preLoaderRoute: typeof ClubsClubIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs/$clubId/public-profile': {
+      id: '/clubs/$clubId/public-profile'
+      path: '/clubs/$clubId/public-profile'
+      fullPath: '/clubs/$clubId/public-profile'
+      preLoaderRoute: typeof ClubsClubIdPublicProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DashboardRoute: DashboardRoute,
+  JerseyVisualizerRoute: JerseyVisualizerRoute,
+  LoginRoute: LoginRoute,
+  NetworkRoute: NetworkRoute,
+  NotificationsRoute: NotificationsRoute,
+  SettingsRoute: SettingsRoute,
+  AnalyticsAudienceRoute: AnalyticsAudienceRoute,
+  AnalyticsCommercialRoute: AnalyticsCommercialRoute,
+  AnalyticsSportingRoute: AnalyticsSportingRoute,
+  FinancesBonusesRoute: FinancesBonusesRoute,
+  FinancesBudgetsRoute: FinancesBudgetsRoute,
+  FinancesExpensesRoute: FinancesExpensesRoute,
+  FinancesIncomeRoute: FinancesIncomeRoute,
+  FinancesReportsRoute: FinancesReportsRoute,
+  MerchandiseProductIdRoute: MerchandiseProductIdRoute,
+  MerchandiseCartRoute: MerchandiseCartRoute,
+  MerchandiseManageRoute: MerchandiseManageRoute,
+  MerchandiseOrdersRoute: MerchandiseOrdersRoute,
+  PlayersPlayerIdRoute: PlayersPlayerIdRoute,
+  SponsorshipsOpportunitiesRoute: SponsorshipsOpportunitiesRoute,
+  SponsorshipsPackagesRoute: SponsorshipsPackagesRoute,
+  SponsorshipsProposalsRoute: SponsorshipsProposalsRoute,
+  SupplyChainRequestsRoute: SupplyChainRequestsRoute,
+  SupplyChainSuppliersRoute: SupplyChainSuppliersRoute,
+  AnalyticsIndexRoute: AnalyticsIndexRoute,
+  ClubsIndexRoute: ClubsIndexRoute,
+  FinancesIndexRoute: FinancesIndexRoute,
+  MerchandiseIndexRoute: MerchandiseIndexRoute,
+  PlayersIndexRoute: PlayersIndexRoute,
+  SponsorshipsIndexRoute: SponsorshipsIndexRoute,
+  SupplyChainIndexRoute: SupplyChainIndexRoute,
+  ClubsClubIdEditRoute: ClubsClubIdEditRoute,
+  ClubsClubIdPublicProfileRoute: ClubsClubIdPublicProfileRoute,
+  ClubsClubIdIndexRoute: ClubsClubIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
