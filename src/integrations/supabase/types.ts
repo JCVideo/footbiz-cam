@@ -53,6 +53,13 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "audit_logs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       bonus_proposals: {
@@ -125,6 +132,13 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "bonus_proposals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       financial_transactions: {
@@ -190,6 +204,13 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "financial_transactions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       matches: {
@@ -240,6 +261,13 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "matches_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       news_posts: {
@@ -279,6 +307,13 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "news_posts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -367,6 +402,13 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "orders_seller_id_fkey"
+            columns: ["seller_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       organization_members: {
@@ -400,6 +442,13 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_members_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -497,6 +546,13 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "players_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       products: {
@@ -542,6 +598,13 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -606,6 +669,13 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "sponsorship_opportunities_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       sponsorship_proposals: {
@@ -657,10 +727,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "sponsorship_proposals_club_id_fkey"
+            columns: ["club_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "sponsorship_proposals_company_id_fkey"
             columns: ["company_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sponsorship_proposals_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
             referencedColumns: ["id"]
           },
           {
@@ -732,11 +816,68 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "verification_requests_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "public_club_profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
     }
     Views: {
-      [_ in never]: never
+      public_club_profiles: {
+        Row: {
+          alias: string | null
+          city: string | null
+          created_at: string | null
+          description: string | null
+          founded: string | null
+          id: string | null
+          is_published: boolean | null
+          name: string | null
+          region: string | null
+          stadium: string | null
+          updated_at: string | null
+          verification_status:
+            | Database["public"]["Enums"]["verification_status"]
+            | null
+        }
+        Insert: {
+          alias?: string | null
+          city?: string | null
+          created_at?: string | null
+          description?: string | null
+          founded?: string | null
+          id?: string | null
+          is_published?: boolean | null
+          name?: string | null
+          region?: string | null
+          stadium?: string | null
+          updated_at?: string | null
+          verification_status?:
+            | Database["public"]["Enums"]["verification_status"]
+            | null
+        }
+        Update: {
+          alias?: string | null
+          city?: string | null
+          created_at?: string | null
+          description?: string | null
+          founded?: string | null
+          id?: string | null
+          is_published?: boolean | null
+          name?: string | null
+          region?: string | null
+          stadium?: string | null
+          updated_at?: string | null
+          verification_status?:
+            | Database["public"]["Enums"]["verification_status"]
+            | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       add_member_by_email: {
