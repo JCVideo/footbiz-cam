@@ -21,8 +21,9 @@ export function FinanceWorkspacePage() {
   if (!active) return <Onboarding/>;
   if (loading) return <WorkspaceLoading/>;
   if (!snapshot) return <Empty title="Finances indisponibles" description="Cette organisation ne peut pas être chargée."/>;
-  if (!can(snapshot.permissions, 'finance.view')) return <Empty title="Finances privées" description="Votre rôle dans cette organisation ne permet pas de consulter les données financières."/>;
-  const valid = snapshot.transactions.filter((transaction) => !['cancelled', 'rejected'].includes(transaction.status));
+  const current = snapshot;
+  if (!can(current.permissions, 'finance.view')) return <Empty title="Finances privées" description="Votre rôle dans cette organisation ne permet pas de consulter les données financières."/>;
+  const valid = current.transactions.filter((transaction) => !['cancelled', 'rejected'].includes(transaction.status));
   const income = valid.filter((transaction) => transaction.type === 'income').reduce((sum, transaction) => sum + Number(transaction.amount), 0);
   const expenses = valid.filter((transaction) => transaction.type === 'expense').reduce((sum, transaction) => sum + Number(transaction.amount), 0);
   async function run(transaction: FinancialTransaction, action: 'submit' | 'approve' | 'reject' | 'pay' | 'cancel') {
@@ -31,18 +32,18 @@ export function FinanceWorkspacePage() {
   }
   function actions(transaction: FinancialTransaction) {
     const buttons = [];
-    if (transaction.status === 'submitted' && can(snapshot.permissions, 'finance.approve')) {
+    if (transaction.status === 'submitted' && can(current.permissions, 'finance.approve')) {
       buttons.push(<Button size="sm" key="approve" disabled={busyId === transaction.id} onClick={() => void run(transaction, 'approve')}>Approuver</Button>, <Button size="sm" variant="outline" key="reject" disabled={busyId === transaction.id} onClick={() => void run(transaction, 'reject')}>Refuser</Button>);
     }
-    if (transaction.status === 'approved' && can(snapshot.permissions, 'finance.record_payment')) buttons.push(<Button size="sm" key="pay" disabled={busyId === transaction.id} onClick={() => void run(transaction, 'pay')}>Enregistrer le paiement</Button>);
-    if (['draft', 'submitted', 'approved'].includes(transaction.status) && (can(snapshot.permissions, 'finance.approve') || transaction.created_by === user?.id)) buttons.push(<Button size="sm" variant="ghost" key="cancel" disabled={busyId === transaction.id} onClick={() => void run(transaction, 'cancel')}>Annuler</Button>);
+    if (transaction.status === 'approved' && can(current.permissions, 'finance.record_payment')) buttons.push(<Button size="sm" key="pay" disabled={busyId === transaction.id} onClick={() => void run(transaction, 'pay')}>Enregistrer le paiement</Button>);
+    if (['draft', 'submitted', 'approved'].includes(transaction.status) && (can(current.permissions, 'finance.approve') || transaction.created_by === user?.id)) buttons.push(<Button size="sm" variant="ghost" key="cancel" disabled={busyId === transaction.id} onClick={() => void run(transaction, 'cancel')}>Annuler</Button>);
     return <div className="row wrap">{buttons}</div>;
   }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     try {
-      await create({ data: { organizationId: snapshot.organization.id, type: form.get('type') as 'income' | 'expense', amount: Number(form.get('amount')), category: String(form.get('category')), description: String(form.get('description')), txDate: String(form.get('txDate')) } });
+      await create({ data: { organizationId: current.organization.id, type: form.get('type') as 'income' | 'expense', amount: Number(form.get('amount')), category: String(form.get('category')), description: String(form.get('description')), txDate: String(form.get('txDate')) } });
       setAdding(false);
       await refresh();
       toast.success('Opération soumise pour approbation.');

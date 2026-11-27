@@ -10,12 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as JerseyVisualizerRouteImport } from './routes/jersey-visualizer'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NetworkRouteImport } from './routes/network'
 import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AuthenticatedWorkspaceRouteImport } from './routes/_authenticated/workspace'
 import { Route as AnalyticsIndexRouteImport } from './routes/analytics.index'
 import { Route as AnalyticsAudienceRouteImport } from './routes/analytics.audience'
 import { Route as AnalyticsCommercialRouteImport } from './routes/analytics.commercial'
@@ -41,6 +45,12 @@ import { Route as SponsorshipsProposalsRouteImport } from './routes/sponsorships
 import { Route as SupplyChainIndexRouteImport } from './routes/supply-chain.index'
 import { Route as SupplyChainRequestsRouteImport } from './routes/supply-chain.requests'
 import { Route as SupplyChainSuppliersRouteImport } from './routes/supply-chain.suppliers'
+import { Route as AuthenticatedWorkspaceIndexRouteImport } from './routes/_authenticated/workspace.index'
+import { Route as AuthenticatedWorkspaceBonusesRouteImport } from './routes/_authenticated/workspace.bonuses'
+import { Route as AuthenticatedWorkspaceClubRouteImport } from './routes/_authenticated/workspace.club'
+import { Route as AuthenticatedWorkspaceFinancesRouteImport } from './routes/_authenticated/workspace.finances'
+import { Route as AuthenticatedWorkspacePlayersRouteImport } from './routes/_authenticated/workspace.players'
+import { Route as AuthenticatedWorkspaceSettingsRouteImport } from './routes/_authenticated/workspace.settings'
 import { Route as ClubsClubIdIndexRouteImport } from './routes/clubs.$clubId.index'
 import { Route as ClubsClubIdEditRouteImport } from './routes/clubs.$clubId.edit'
 import { Route as ClubsClubIdPublicProfileRouteImport } from './routes/clubs.$clubId.public-profile'
@@ -48,6 +58,15 @@ import { Route as ClubsClubIdPublicProfileRouteImport } from './routes/clubs.$cl
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -75,10 +94,20 @@ const NotificationsRoute = NotificationsRouteImport.update({
   path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedWorkspaceRoute = AuthenticatedWorkspaceRouteImport.update({
+  id: '/workspace',
+  path: '/workspace',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AnalyticsIndexRoute = AnalyticsIndexRouteImport.update({
   id: '/analytics/',
@@ -206,6 +235,42 @@ const SupplyChainSuppliersRoute = SupplyChainSuppliersRouteImport.update({
   path: '/supply-chain/suppliers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedWorkspaceIndexRoute =
+  AuthenticatedWorkspaceIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceBonusesRoute =
+  AuthenticatedWorkspaceBonusesRouteImport.update({
+    id: '/bonuses',
+    path: '/bonuses',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceClubRoute =
+  AuthenticatedWorkspaceClubRouteImport.update({
+    id: '/club',
+    path: '/club',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceFinancesRoute =
+  AuthenticatedWorkspaceFinancesRouteImport.update({
+    id: '/finances',
+    path: '/finances',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspacePlayersRoute =
+  AuthenticatedWorkspacePlayersRouteImport.update({
+    id: '/players',
+    path: '/players',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
+const AuthenticatedWorkspaceSettingsRoute =
+  AuthenticatedWorkspaceSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedWorkspaceRoute,
+  } as any)
 const ClubsClubIdIndexRoute = ClubsClubIdIndexRouteImport.update({
   id: '/clubs/$clubId/',
   path: '/clubs/$clubId/',
@@ -225,12 +290,15 @@ const ClubsClubIdPublicProfileRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/jersey-visualizer': typeof JerseyVisualizerRoute
   '/login': typeof LoginRoute
   '/network': typeof NetworkRoute
   '/notifications': typeof NotificationsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/workspace': typeof AuthenticatedWorkspaceRouteWithChildren
   '/analytics/audience': typeof AnalyticsAudienceRoute
   '/analytics/commercial': typeof AnalyticsCommercialRoute
   '/analytics/sporting': typeof AnalyticsSportingRoute
@@ -256,17 +324,25 @@ export interface FileRoutesByFullPath {
   '/players/': typeof PlayersIndexRoute
   '/sponsorships/': typeof SponsorshipsIndexRoute
   '/supply-chain/': typeof SupplyChainIndexRoute
+  '/workspace/bonuses': typeof AuthenticatedWorkspaceBonusesRoute
+  '/workspace/club': typeof AuthenticatedWorkspaceClubRoute
+  '/workspace/finances': typeof AuthenticatedWorkspaceFinancesRoute
+  '/workspace/players': typeof AuthenticatedWorkspacePlayersRoute
+  '/workspace/settings': typeof AuthenticatedWorkspaceSettingsRoute
   '/clubs/$clubId/edit': typeof ClubsClubIdEditRoute
   '/clubs/$clubId/public-profile': typeof ClubsClubIdPublicProfileRoute
+  '/workspace/': typeof AuthenticatedWorkspaceIndexRoute
   '/clubs/$clubId/': typeof ClubsClubIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/jersey-visualizer': typeof JerseyVisualizerRoute
   '/login': typeof LoginRoute
   '/network': typeof NetworkRoute
   '/notifications': typeof NotificationsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
   '/analytics/audience': typeof AnalyticsAudienceRoute
   '/analytics/commercial': typeof AnalyticsCommercialRoute
@@ -293,19 +369,29 @@ export interface FileRoutesByTo {
   '/players': typeof PlayersIndexRoute
   '/sponsorships': typeof SponsorshipsIndexRoute
   '/supply-chain': typeof SupplyChainIndexRoute
+  '/workspace/bonuses': typeof AuthenticatedWorkspaceBonusesRoute
+  '/workspace/club': typeof AuthenticatedWorkspaceClubRoute
+  '/workspace/finances': typeof AuthenticatedWorkspaceFinancesRoute
+  '/workspace/players': typeof AuthenticatedWorkspacePlayersRoute
+  '/workspace/settings': typeof AuthenticatedWorkspaceSettingsRoute
   '/clubs/$clubId/edit': typeof ClubsClubIdEditRoute
   '/clubs/$clubId/public-profile': typeof ClubsClubIdPublicProfileRoute
+  '/workspace': typeof AuthenticatedWorkspaceIndexRoute
   '/clubs/$clubId': typeof ClubsClubIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/jersey-visualizer': typeof JerseyVisualizerRoute
   '/login': typeof LoginRoute
   '/network': typeof NetworkRoute
   '/notifications': typeof NotificationsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/settings': typeof SettingsRoute
+  '/_authenticated/workspace': typeof AuthenticatedWorkspaceRouteWithChildren
   '/analytics/audience': typeof AnalyticsAudienceRoute
   '/analytics/commercial': typeof AnalyticsCommercialRoute
   '/analytics/sporting': typeof AnalyticsSportingRoute
@@ -331,20 +417,29 @@ export interface FileRoutesById {
   '/players/': typeof PlayersIndexRoute
   '/sponsorships/': typeof SponsorshipsIndexRoute
   '/supply-chain/': typeof SupplyChainIndexRoute
+  '/_authenticated/workspace/bonuses': typeof AuthenticatedWorkspaceBonusesRoute
+  '/_authenticated/workspace/club': typeof AuthenticatedWorkspaceClubRoute
+  '/_authenticated/workspace/finances': typeof AuthenticatedWorkspaceFinancesRoute
+  '/_authenticated/workspace/players': typeof AuthenticatedWorkspacePlayersRoute
+  '/_authenticated/workspace/settings': typeof AuthenticatedWorkspaceSettingsRoute
   '/clubs/$clubId/edit': typeof ClubsClubIdEditRoute
   '/clubs/$clubId/public-profile': typeof ClubsClubIdPublicProfileRoute
+  '/_authenticated/workspace/': typeof AuthenticatedWorkspaceIndexRoute
   '/clubs/$clubId/': typeof ClubsClubIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/dashboard'
     | '/jersey-visualizer'
     | '/login'
     | '/network'
     | '/notifications'
+    | '/reset-password'
     | '/settings'
+    | '/workspace'
     | '/analytics/audience'
     | '/analytics/commercial'
     | '/analytics/sporting'
@@ -370,17 +465,25 @@ export interface FileRouteTypes {
     | '/players/'
     | '/sponsorships/'
     | '/supply-chain/'
+    | '/workspace/bonuses'
+    | '/workspace/club'
+    | '/workspace/finances'
+    | '/workspace/players'
+    | '/workspace/settings'
     | '/clubs/$clubId/edit'
     | '/clubs/$clubId/public-profile'
+    | '/workspace/'
     | '/clubs/$clubId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/dashboard'
     | '/jersey-visualizer'
     | '/login'
     | '/network'
     | '/notifications'
+    | '/reset-password'
     | '/settings'
     | '/analytics/audience'
     | '/analytics/commercial'
@@ -407,18 +510,28 @@ export interface FileRouteTypes {
     | '/players'
     | '/sponsorships'
     | '/supply-chain'
+    | '/workspace/bonuses'
+    | '/workspace/club'
+    | '/workspace/finances'
+    | '/workspace/players'
+    | '/workspace/settings'
     | '/clubs/$clubId/edit'
     | '/clubs/$clubId/public-profile'
+    | '/workspace'
     | '/clubs/$clubId'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/dashboard'
     | '/jersey-visualizer'
     | '/login'
     | '/network'
     | '/notifications'
+    | '/reset-password'
     | '/settings'
+    | '/_authenticated/workspace'
     | '/analytics/audience'
     | '/analytics/commercial'
     | '/analytics/sporting'
@@ -444,18 +557,27 @@ export interface FileRouteTypes {
     | '/players/'
     | '/sponsorships/'
     | '/supply-chain/'
+    | '/_authenticated/workspace/bonuses'
+    | '/_authenticated/workspace/club'
+    | '/_authenticated/workspace/finances'
+    | '/_authenticated/workspace/players'
+    | '/_authenticated/workspace/settings'
     | '/clubs/$clubId/edit'
     | '/clubs/$clubId/public-profile'
+    | '/_authenticated/workspace/'
     | '/clubs/$clubId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   DashboardRoute: typeof DashboardRoute
   JerseyVisualizerRoute: typeof JerseyVisualizerRoute
   LoginRoute: typeof LoginRoute
   NetworkRoute: typeof NetworkRoute
   NotificationsRoute: typeof NotificationsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SettingsRoute: typeof SettingsRoute
   AnalyticsAudienceRoute: typeof AnalyticsAudienceRoute
   AnalyticsCommercialRoute: typeof AnalyticsCommercialRoute
@@ -496,6 +618,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -531,12 +667,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/workspace': {
+      id: '/_authenticated/workspace'
+      path: '/workspace'
+      fullPath: '/workspace'
+      preLoaderRoute: typeof AuthenticatedWorkspaceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/analytics/': {
       id: '/analytics/'
@@ -713,6 +863,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupplyChainSuppliersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/workspace/': {
+      id: '/_authenticated/workspace/'
+      path: '/'
+      fullPath: '/workspace/'
+      preLoaderRoute: typeof AuthenticatedWorkspaceIndexRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/bonuses': {
+      id: '/_authenticated/workspace/bonuses'
+      path: '/bonuses'
+      fullPath: '/workspace/bonuses'
+      preLoaderRoute: typeof AuthenticatedWorkspaceBonusesRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/club': {
+      id: '/_authenticated/workspace/club'
+      path: '/club'
+      fullPath: '/workspace/club'
+      preLoaderRoute: typeof AuthenticatedWorkspaceClubRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/finances': {
+      id: '/_authenticated/workspace/finances'
+      path: '/finances'
+      fullPath: '/workspace/finances'
+      preLoaderRoute: typeof AuthenticatedWorkspaceFinancesRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/players': {
+      id: '/_authenticated/workspace/players'
+      path: '/players'
+      fullPath: '/workspace/players'
+      preLoaderRoute: typeof AuthenticatedWorkspacePlayersRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
+    '/_authenticated/workspace/settings': {
+      id: '/_authenticated/workspace/settings'
+      path: '/settings'
+      fullPath: '/workspace/settings'
+      preLoaderRoute: typeof AuthenticatedWorkspaceSettingsRouteImport
+      parentRoute: typeof AuthenticatedWorkspaceRoute
+    }
     '/clubs/$clubId/': {
       id: '/clubs/$clubId/'
       path: '/clubs/$clubId'
@@ -737,13 +929,51 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedWorkspaceRouteChildren {
+  AuthenticatedWorkspaceBonusesRoute: typeof AuthenticatedWorkspaceBonusesRoute
+  AuthenticatedWorkspaceClubRoute: typeof AuthenticatedWorkspaceClubRoute
+  AuthenticatedWorkspaceFinancesRoute: typeof AuthenticatedWorkspaceFinancesRoute
+  AuthenticatedWorkspacePlayersRoute: typeof AuthenticatedWorkspacePlayersRoute
+  AuthenticatedWorkspaceSettingsRoute: typeof AuthenticatedWorkspaceSettingsRoute
+  AuthenticatedWorkspaceIndexRoute: typeof AuthenticatedWorkspaceIndexRoute
+}
+
+const AuthenticatedWorkspaceRouteChildren: AuthenticatedWorkspaceRouteChildren =
+  {
+    AuthenticatedWorkspaceBonusesRoute: AuthenticatedWorkspaceBonusesRoute,
+    AuthenticatedWorkspaceClubRoute: AuthenticatedWorkspaceClubRoute,
+    AuthenticatedWorkspaceFinancesRoute: AuthenticatedWorkspaceFinancesRoute,
+    AuthenticatedWorkspacePlayersRoute: AuthenticatedWorkspacePlayersRoute,
+    AuthenticatedWorkspaceSettingsRoute: AuthenticatedWorkspaceSettingsRoute,
+    AuthenticatedWorkspaceIndexRoute: AuthenticatedWorkspaceIndexRoute,
+  }
+
+const AuthenticatedWorkspaceRouteWithChildren =
+  AuthenticatedWorkspaceRoute._addFileChildren(
+    AuthenticatedWorkspaceRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedWorkspaceRoute: typeof AuthenticatedWorkspaceRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedWorkspaceRoute: AuthenticatedWorkspaceRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   DashboardRoute: DashboardRoute,
   JerseyVisualizerRoute: JerseyVisualizerRoute,
   LoginRoute: LoginRoute,
   NetworkRoute: NetworkRoute,
   NotificationsRoute: NotificationsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SettingsRoute: SettingsRoute,
   AnalyticsAudienceRoute: AnalyticsAudienceRoute,
   AnalyticsCommercialRoute: AnalyticsCommercialRoute,

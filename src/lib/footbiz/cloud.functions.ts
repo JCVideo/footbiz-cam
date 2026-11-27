@@ -54,11 +54,12 @@ export const getPublicClub = createServerFn({ method: 'GET' })
     query = isUuid ? query.eq('id', data.clubId) : query.eq('name', legacyClub?.name ?? '');
     const { data: club, error } = await query.maybeSingle();
     if (error) throw new Error('Le profil public est momentanément indisponible.');
-    if (!club) return null;
+    if (!club?.id) return null;
+    const clubId = club.id;
     const [opportunities, products, news] = await Promise.all([
-      client.from('sponsorship_opportunities').select('id,title,category,description,budget_note,has_jersey_preview').eq('organization_id', club.id).eq('is_published', true),
-      client.from('products').select('id,name,description,category,price,currency,stock').eq('organization_id', club.id).eq('is_published', true),
-      client.from('news_posts').select('id,title,body,published_at').eq('organization_id', club.id).eq('is_published', true).order('published_at', { ascending: false }),
+      client.from('sponsorship_opportunities').select('id,title,category,description,budget_note,has_jersey_preview').eq('organization_id', clubId).eq('is_published', true),
+      client.from('products').select('id,name,description,category,price,currency,stock').eq('organization_id', clubId).eq('is_published', true),
+      client.from('news_posts').select('id,title,body,published_at').eq('organization_id', clubId).eq('is_published', true).order('published_at', { ascending: false }),
     ]);
     return { club, opportunities: opportunities.data ?? [], products: products.data ?? [], news: news.data ?? [] };
   });
@@ -112,7 +113,7 @@ export const getClubSnapshot = createServerFn({ method: 'GET' })
       organization: { id: organization.id, type: organization.type, name: organization.name, alias: organization.alias, city: organization.city, region: organization.region, description: organization.description, founded: organization.founded, stadium: organization.stadium, contactEmail: organization.contact_email, isPublished: organization.is_published, verificationStatus: organization.verification_status },
       roles,
       permissions,
-      members: members.data,
+      members: members.data.map((member) => ({ id: member.id, userId: member.user_id, role: member.role, status: member.status })),
       players: players.data,
       matches: matches.data,
       transactions: transactions.data,
