@@ -6,11 +6,33 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { addOrganizationMember, createOrganization, submitVerification, updateDisplayName, updateOrganization } from '@/lib/footbiz/cloud.functions';
-import { can, roleLabels, rolePermissions, type MemberRole } from '@/lib/footbiz/cloud.types';
+import { can, roleLabels, type MemberRole, type Permission } from '@/lib/footbiz/cloud.types';
 import { money } from '@/lib/footbiz/data';
 import { useAuth } from '@/lib/footbiz/auth';
 import { Badge, DataTable, Empty, Field, Metric, Modal, PageTitle } from './ui';
 import { useWorkspace } from './workspace-context';
+
+const verificationLabels: Record<string, string> = {
+  verified: 'Vérifié',
+  pending: 'Vérification en attente',
+  unverified: 'Non vérifié',
+  rejected: 'Vérification refusée',
+};
+
+const permissionLabels: Record<Permission, string> = {
+  'club.update': 'Modifier le profil club',
+  'org.update': 'Modifier l’organisation',
+  'members.manage': 'Gérer les membres',
+  'players.view': 'Consulter l’effectif',
+  'players.manage': 'Gérer les joueurs',
+  'sporting.manage': 'Gérer les matchs',
+  'finance.view': 'Consulter les finances',
+  'finance.create': 'Créer des opérations',
+  'finance.approve': 'Approuver les opérations',
+  'finance.record_payment': 'Enregistrer les paiements',
+  'bonuses.propose': 'Proposer des primes',
+  'bonuses.review': 'Vérifier les primes',
+};
 
 export function WorkspaceLoading() {
   return <p className="empty">Chargement des données autorisées…</p>;
@@ -45,7 +67,8 @@ export function WorkspaceDashboard() {
   const activeTransactions = snapshot.transactions.filter((transaction) => !['rejected', 'cancelled'].includes(transaction.status));
   const income = activeTransactions.filter((transaction) => transaction.type === 'income').reduce((sum, transaction) => sum + Number(transaction.amount), 0);
   const expenses = activeTransactions.filter((transaction) => transaction.type === 'expense').reduce((sum, transaction) => sum + Number(transaction.amount), 0);
-  return <><PageTitle eyebrow="ESPACE DE TRAVAIL" title={snapshot.organization.name} description={`${active.organization.city || 'Cameroun'} · ${roleLabels[active.role]} · données en temps réel`} action={<Badge tone={snapshot.organization.verificationStatus === 'verified' ? 'green' : 'gold'}>{snapshot.organization.verificationStatus}</Badge>}/><div className="metrics"><Metric label="Joueurs autorisés" value={String(snapshot.players.length)} note="Effectif de cette organisation" icon={<Users/>}/><Metric label="Matchs enregistrés" value={String(snapshot.matches.length)} note={`${snapshot.matches.filter((match) => match.status === 'played').length} résultats validés`} icon={<ShieldCheck/>}/>{finance ? <><Metric label="Recettes suivies" value={money(income)} note="Hors opérations refusées ou annulées" icon={<Wallet/>}/><Metric label="Dépenses suivies" value={money(expenses)} note="Hors opérations refusées ou annulées" icon={<Wallet/>}/></> : <><Metric label="Votre rôle" value={roleLabels[active.role]} note="Permissions appliquées côté serveur" icon={<ShieldCheck/>}/><Metric label="Primes visibles" value={String(snapshot.bonuses.length)} note="Selon votre fonction" icon={<Wallet/>}/></>}</div><div className="dashboard-grid"><section className="panel"><div className="panel-heading"><div><h2>Votre espace de travail</h2><p>Les fonctions disponibles dépendent de vos rôles dans cette organisation.</p></div></div><div className="panel-body"><div className="row wrap">{snapshot.permissions.map((permission) => <Badge key={permission} tone="blue">{permission}</Badge>)}</div><div className="row wrap mt-6">{snapshot.permissions.includes('players.manage') && <Button asChild><Link to="/workspace/players">Gérer les joueurs</Link></Button>}{snapshot.permissions.includes('finance.create') && <Button asChild><Link to="/workspace/finances">Nouvelle opération</Link></Button>}</div></div></section><section className="panel"><div className="panel-heading"><h2>Publication & vérification</h2></div><div className="panel-body text-block"><p>Profil public : <strong>{snapshot.organization.isPublished ? 'publié' : 'privé'}</strong></p><p>Vérification : <strong>{snapshot.organization.verificationStatus}</strong></p><Button variant="outline" asChild><Link to="/workspace/club">Gérer l’organisation</Link></Button></div></section></div></>;
+  const verificationLabel = verificationLabels[snapshot.organization.verificationStatus] ?? snapshot.organization.verificationStatus;
+  return <><PageTitle eyebrow="ESPACE DE TRAVAIL" title={snapshot.organization.name} description={`${active.organization.city || 'Cameroun'} · ${roleLabels[active.role]} · données en temps réel`} action={<Badge tone={snapshot.organization.verificationStatus === 'verified' ? 'green' : 'gold'}>{verificationLabel}</Badge>}/><div className="metrics"><Metric label="Joueurs autorisés" value={String(snapshot.players.length)} note="Effectif de cette organisation" icon={<Users/>}/><Metric label="Matchs enregistrés" value={String(snapshot.matches.length)} note={`${snapshot.matches.filter((match) => match.status === 'played').length} résultats validés`} icon={<ShieldCheck/>}/>{finance ? <><Metric label="Recettes suivies" value={money(income)} note="Hors opérations refusées ou annulées" icon={<Wallet/>}/><Metric label="Dépenses suivies" value={money(expenses)} note="Hors opérations refusées ou annulées" icon={<Wallet/>}/></> : <><Metric label="Votre rôle" value={roleLabels[active.role]} note="Permissions appliquées côté serveur" icon={<ShieldCheck/>}/><Metric label="Primes visibles" value={String(snapshot.bonuses.length)} note="Selon votre fonction" icon={<Wallet/>}/></>}</div><div className="dashboard-grid"><section className="panel"><div className="panel-heading"><div><h2>Votre espace de travail</h2><p>Les fonctions disponibles dépendent de vos rôles dans cette organisation.</p></div></div><div className="panel-body"><div className="row wrap">{snapshot.permissions.map((permission) => <Badge key={permission} tone="blue">{permissionLabels[permission]}</Badge>)}</div><div className="row wrap mt-6">{snapshot.permissions.includes('players.manage') && <Button asChild><Link to="/workspace/players">Gérer les joueurs</Link></Button>}{snapshot.permissions.includes('finance.create') && <Button asChild><Link to="/workspace/finances">Nouvelle opération</Link></Button>}</div></div></section><section className="panel"><div className="panel-heading"><h2>Publication & vérification</h2></div><div className="panel-body text-block"><p>Profil public : <strong>{snapshot.organization.isPublished ? 'publié' : 'privé'}</strong></p><p>Vérification : <strong>{verificationLabel}</strong></p><Button variant="outline" asChild><Link to="/workspace/club">Gérer l’organisation</Link></Button></div></section></div></>;
 }
 
 export function OrganizationPage() {
