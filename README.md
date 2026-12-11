@@ -1,26 +1,27 @@
-# Remix of Footbiz Cam Matchday
+# Footbiz Cam
 
-Implement exactly the screenshot and nothing else
+Footbiz Cam is a football club management platform concept for Cameroon. It brings club operations, finances, player management, sporting performance, sponsorship, merchandise, and supplier discovery into one workspace.
 
-This project was built with [Lovable](https://lovable.dev).
+The project is being developed from a Lovable remix. Demo content is illustrative and should not be treated as official club, financial, sporting, or audience data.
 
-**Live app**: https://footbiz-matchday-hub.lovable.app
+## Live demo
 
-## Build with Lovable
+[Open the Footbiz Cam demo](https://footbiz-matchday-hub.lovable.app)
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/29cdd695-371b-4847-bdab-770a9b5b8b45).
+## Project goals
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+- Help clubs organize their operations and squad information.
+- Make club finances easier to review and manage.
+- Present sporting and commercial information clearly, with sources and periods.
+- Help clubs explore sponsorship opportunities, merchandise, and football services.
+- Support French and English.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+This project uses Node.js and npm.
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
-npm i
+npm install
 npm run dev
-```
