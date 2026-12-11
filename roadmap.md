@@ -1,4 +1,9 @@
 # FOOTBIZ CAM
+- [ ] Add English/French switching while preserving design and existing sections
+- [ ] Finish Google-only social sign-in and visible sign-out; exercise private URL access
+- [ ] Check navigation pending/error states and active sections
+- [ ] Strengthen demo labels, action explanations, and accessible chart summaries
+- [ ] Check key pages on mobile and keyboard accessibility
 - [ ] Finish the interrupted Cloud integration without removing the local demonstration mode
 - [ ] Add real account sign-up/sign-in, sign-out, password recovery and session-aware navigation
 - [ ] Connect public clubs and signed-in workspaces to Cloud data and server-side role checks
