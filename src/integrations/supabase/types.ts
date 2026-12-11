@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -20,17 +20,18 @@ export type Database = {
           actor_id: string | null
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           organization_id: string | null
           resource_id: string | null
           resource_type: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           organization_id?: string | null
           resource_id?: string | null
           resource_type: string
@@ -40,7 +41,7 @@ export type Database = {
           actor_id?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           organization_id?: string | null
           resource_id?: string | null
           resource_type?: string
@@ -81,6 +82,7 @@ export type Database = {
           status: Database["public"]["Enums"]["bonus_status"]
           total: number | null
         }
+        ComputedFields: never
         Insert: {
           amount_per_player: number
           created_at?: string
@@ -97,7 +99,7 @@ export type Database = {
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: Database["public"]["Enums"]["bonus_status"]
-          total?: number | null
+          total?: never
         }
         Update: {
           amount_per_player?: number
@@ -115,7 +117,7 @@ export type Database = {
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: Database["public"]["Enums"]["bonus_status"]
-          total?: number | null
+          total?: never
         }
         Relationships: [
           {
@@ -160,6 +162,7 @@ export type Database = {
           tx_date: string
           type: Database["public"]["Enums"]["tx_type"]
         }
+        ComputedFields: never
         Insert: {
           amount: number
           approved_at?: string | null
@@ -227,6 +230,7 @@ export type Database = {
           recorded_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           competition?: string
           created_at?: string
@@ -281,6 +285,7 @@ export type Database = {
           published_at: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -327,6 +332,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           order_id: string
@@ -372,6 +378,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           buyer_id: string
           created_at?: string
@@ -420,6 +427,7 @@ export type Database = {
           status: Database["public"]["Enums"]["member_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -471,6 +479,7 @@ export type Database = {
           updated_at: string
           verification_status: Database["public"]["Enums"]["verification_status"]
         }
+        ComputedFields: never
         Insert: {
           alias?: string
           city?: string
@@ -518,6 +527,7 @@ export type Database = {
           shirt_number: number | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name: string
@@ -568,6 +578,7 @@ export type Database = {
           price: number
           stock: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -615,6 +626,7 @@ export type Database = {
           display_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string
@@ -639,6 +651,7 @@ export type Database = {
           organization_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           budget_note?: string
           category: string
@@ -692,6 +705,7 @@ export type Database = {
           status: Database["public"]["Enums"]["proposal_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           budget?: number | null
           club_id: string
@@ -762,6 +776,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -786,6 +801,7 @@ export type Database = {
           status: Database["public"]["Enums"]["verification_status"]
           submitted_by: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decided_at?: string | null
@@ -844,6 +860,7 @@ export type Database = {
             | Database["public"]["Enums"]["verification_status"]
             | null
         }
+        ComputedFields: never
         Insert: {
           alias?: string | null
           city?: string | null
@@ -920,7 +937,7 @@ export type Database = {
       }
       is_member: { Args: { _org: string; _user: string }; Returns: boolean }
       place_order: { Args: { _items: Json }; Returns: string }
-      platform_overview: { Args: never; Returns: Json }
+      platform_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       propose_bonus: {
         Args: {
           _amount: number

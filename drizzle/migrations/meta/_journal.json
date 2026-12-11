@@ -1,20 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1795526571263,
-      "tag": "0000_footbiz_core_foundation",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1795603350849,
-      "tag": "0001_secure_public_clubs_and_match_results",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
